@@ -592,3 +592,14 @@ yaml
 Zavaczki
 Zileriu
 Zoltan
+assetservicecdc
+dff
+EHLO
+fileingestioncdc
+Flink
+HELO
+ipynb
+nisystemlink
+sldremio
+systemscdc
+workitems

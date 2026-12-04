@@ -1,36 +1,62 @@
 # SystemLink Enterprise 2026-11 Release Notes
 
-The 2026-11 release for SystemLink Enterprise has been
-published to <https://downloads.artifacts.ni.com>. This update includes new
-features, bug fixes, and security updates. Work with your account representative
-to obtain credentials to access these artifacts. If you are not upgrading from
-the previous release, refer to past release notes to ensure you have addressed
-all required configuration changes.
+The 2026-11 release for SystemLink Enterprise has been published to
+<https://downloads.artifacts.ni.com>. This update includes new features, bug
+fixes, and security updates. Work with your account representative to obtain
+credentials to access these artifacts. If you are not upgrading from the
+previous release, refer to past release notes to ensure you have addressed all
+required configuration changes.
 
 ## New Features and Behavior changes
 
 Explore the November 2026 SystemLink release, including new MCP capabilities.
 
-- MCP-compatible clients and AI assistants can now discover and use SystemLink capabilities. For more information, refer to [Connecting AI Assistants to the SystemLink MCP Server](https://www.ni.com/docs/en-US/bundle/systemlink/page/connect-mcp-server.html).
-- In the State Details page, use the History tab to view state history and restore previous versions. For more information, refer to [Restoring a Previous Version of a System State](https://www.ni.com/docs/en-US/bundle/systemlink/page/restore-state.html).
+- MCP-compatible clients and AI assistants can now discover and use SystemLink
+  capabilities. For more information, refer to
+  [Connecting AI Assistants to the SystemLink MCP Server](https://www.ni.com/docs/en-US/bundle/systemlink/page/connect-mcp-server.html).
+- In the State Details page, use the History tab to view state history and
+  restore previous versions. For more information, refer to
+  [Restoring a Previous Version of a System State](https://www.ni.com/docs/en-US/bundle/systemlink/page/restore-state.html).
 - `testmonitorservice:0.52.x`
-  - Organization ID information is now part of the database scheme for products, test results, test steps, and paths.
-  - The `testmonitorservice.database.migrationCommandAndStatementTimeoutInSeconds` helm value may need to be adjusted to allow more time for migrations of databases with many records. The default value is 600 seconds (10 minutes). The database migration may take up to ~45 minutes depending on database size.
-- Role Editor, Bug 4132914: The Role Editor scopes the privileges of the `Dynamic Form Fields` to the resource of another category, such as `workitem:workitem`
-  - This bug affected multiple custom roles by storing the DFF privilege under work items instead of as a separate privilege. These roles displayed DFF as `enabled`. However, the roles could not create, update, or delete DFFs.
-  - This error occurred after saving a work item, or an older Work Orders/Test Plans privilege, and later adding DFF.
-  - This fix instead displays DFF as `disabled` for those roles. To grant the privilege, administrators need to select DFF again and save the role.
-  - Use the [find_roles_with_dff_privileges_scoped_to_workitems.ipynb](https://github.com/ni/install-systemlink-enterprise/blob/main/release-notes/2026-11/find_roles_with_dff_privileges_scoped_to_workitems.ipynb) notebook to find affected roles.
-  - After the 2026-11 release is deployed, admins should open each listed role, select DFF privileges again, and save the role to grant the privilege.
-- Role Editor, Bug 4162676: Users cannot create assets without `system:ExecuteJobs` privileges
+  - Organization ID information is now part of the database scheme for products,
+    test results, test steps, and paths.
+  - The
+    `testmonitorservice.database.migrationCommandAndStatementTimeoutInSeconds`
+    helm value may need to be adjusted to allow more time for migrations of
+    databases with many records. The default value is 600 seconds (10 minutes).
+    The database migration may take up to ~45 minutes depending on database
+    size.
+- Role Editor, Bug 4132914: The Role Editor scopes the privileges of the
+  `Dynamic Form Fields` to the resource of another category, such as
+  `workitem:workitem`
+  - This bug affected multiple custom roles by storing the DFF privilege under
+    work items instead of as a separate privilege. These roles displayed DFF as
+    `enabled`. However, the roles could not create, update, or delete DFFs.
+  - This error occurred after saving a work item, or an older Work Orders/Test
+    Plans privilege, and later adding DFF.
+  - This fix instead displays DFF as `disabled` for those roles. To grant the
+    privilege, administrators need to select DFF again and save the role.
+  - Use the
+    [find_roles_with_dff_privileges_scoped_to_workitems.ipynb](https://github.com/ni/install-systemlink-enterprise/blob/main/release-notes/2026-11/find_roles_with_dff_privileges_scoped_to_workitems.ipynb)
+    notebook to find affected roles.
+  - After the 2026-11 release is deployed, admins should open each listed role,
+    select DFF privileges again, and save the role to grant the privilege.
+- Role Editor, Bug 4162676: Users cannot create assets without
+  `system:ExecuteJobs` privileges
   - Users with asset privileges can now run asset jobs on systems.
-  - Upgrading to the 2026-11 release does not update the existing custom roles. Only roles created after the upgrade get these job permissions automatically.
-  - To update an existing role, open it in the role editor, clear the affected Asset Management permissions, select them again, and save.
+  - Upgrading to the 2026-11 release does not update the existing custom roles.
+    Only roles created after the upgrade get these job permissions
+    automatically.
+  - To update an existing role, open it in the role editor, clear the affected
+    Asset Management permissions, select them again, and save.
 
 ## Helm Chart Breaking Changes
 
 - `assetservicecdc:0.9.x`, `systemscdc:0.7.x`, `fileingestioncdc:0.16.x`
-  - The addition of NetworkPolicy restricts access to the Apache Flink JobManager HTTP API. If a user installed `systemlinkadmin` in a different namespace than SystemLink, they must configure the namespace in NetworkPolicy. Other deployments are unaffected.
+  - The addition of NetworkPolicy restricts access to the Apache Flink
+    JobManager HTTP API. If a user installed `systemlinkadmin` in a different
+    namespace than SystemLink, they must configure the namespace in
+    NetworkPolicy. Other deployments are unaffected.
   - [View this service configuration - assetservicecdc](https://github.com/ni/install-systemlink-enterprise/blob/2026-11/getting-started/templates/systemlink-values.yaml#L550)
   - [View this service configuration - systemscdc](https://github.com/ni/install-systemlink-enterprise/blob/2026-11/getting-started/templates/systemlink-values.yaml#L1370)
   - [View this service configuration - fileingestioncdc](https://github.com/ni/install-systemlink-enterprise/blob/2026-11/getting-started/templates/systemlink-values.yaml#L1095)

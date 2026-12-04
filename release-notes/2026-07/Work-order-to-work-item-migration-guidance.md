@@ -17,40 +17,40 @@ Work Item APIs.
 1. Use the following table to find the equivalent Work Item endpoint for each
    Work Order API call, and update the request schema for any renamed fields.
 
-> **Note:** All existing work order data has already been migrated to the
-> work item collection in the database. No data migration action is required
-> from customers. Only the client-side API request and response schemas need
-> to be updated to match the new Work Item API.
+> **Note:** All existing work order data has already been migrated to the work
+> item collection in the database. No data migration action is required from
+> customers. Only the client-side API request and response schemas need to be
+> updated to match the new Work Item API.
 
-| Aspect                        | Work order API                            | Work item API                                                                |
-| ----------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
-| Create                        | `POST /niworkorder/v1/workorders`         | `POST /niworkitem/v1/workitems` with `"type": "workorder"`                   |
-| Query                         | `POST /niworkorder/v1/query-workorders`   | `POST /niworkitem/v1/query-workitems` with type filter `type == "workorder"` |
-| Get                           | `GET /niworkorder/v1/workorders/{id}`     | `GET /niworkitem/v1/workitems/{id}`                                          |
-| Update                        | `POST /niworkorder/v1/update-workorders`  | `POST /niworkitem/v1/update-workitems`                                       |
-| Delete                        | `POST /niworkorder/v1/delete-workorders`  | `POST /niworkitem/v1/delete-workitems`                                       |
-| Summary                       | `GET /niworkorder/v1/workorders-summary`  | `GET /niworkitem/v1/workitems-summary?type=workorder`                        |
+| Aspect  | Work order API                           | Work item API                                                                |
+| ------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| Create  | `POST /niworkorder/v1/workorders`        | `POST /niworkitem/v1/workitems` with `"type": "workorder"`                   |
+| Query   | `POST /niworkorder/v1/query-workorders`  | `POST /niworkitem/v1/query-workitems` with type filter `type == "workorder"` |
+| Get     | `GET /niworkorder/v1/workorders/{id}`    | `GET /niworkitem/v1/workitems/{id}`                                          |
+| Update  | `POST /niworkorder/v1/update-workorders` | `POST /niworkitem/v1/update-workitems`                                       |
+| Delete  | `POST /niworkorder/v1/delete-workorders` | `POST /niworkitem/v1/delete-workitems`                                       |
+| Summary | `GET /niworkorder/v1/workorders-summary` | `GET /niworkitem/v1/workitems-summary?type=workorder`                        |
 
 ### Field mapping reference
 
-The table below lists fields that have changed between the Work Order and
-Work Item schemas. The same field mappings also apply when using the
-`filter` and `projection` properties in `query-workitems` requests. Any
-field not listed keeps the same name and shape.
+The table below lists fields that have changed between the Work Order and Work
+Item schemas. The same field mappings also apply when using the `filter` and
+`projection` properties in `query-workitems` requests. Any field not listed
+keeps the same name and shape.
 
-| Work order field | Work item field | Change | Notes |
-| --- | --- | --- | --- |
-| `type` (`TEST_REQUEST`) | `type` (`workorder`) | **Changed** | The work order-specific type enum is replaced by the common work item `type`. Migrated and newly created work orders always have `type: "workorder"`. |
-| `earliestStartDate` | `timeline.earliestStartDateTime` | **Renamed + restructured** | |
-| `dueDate` | `timeline.dueDateTime` | **Renamed + restructured** | |
-| *(none)* | `templateId` | **New** | Work orders can now be created from a work item template. |
-| *(none)* | `timeline.estimatedDurationInSeconds` | **New** | |
-| *(none)* | `resources` | **Not supported** | Work orders don't support resource reservation. Systems, assets, DUTs, fixtures, and their filters don't apply to the `workorder` type. |
-| *(none)* | `legacyWorkOrderId` | **New** | Read-only. Set automatically during migration to the original work order ID. Not present on work orders created after migration. See [Identify migrated work orders in the Work Item API](#identify-migrated-work-orders-in-the-work-item-api). |
-| *(none)* | `executionActions` | **New** | |
-| *(none)* | `fileIdsFromTemplate` | **New** | Only applicable when `templateId` is used. |
-| *(none)* | `dashboard` | **New** | |
-| *(none)* | `workflowId` | **New** | Work orders can now use a workflow to customize their lifecycle. |
+| Work order field        | Work item field                       | Change                     | Notes                                                                                                                                                                                                                                           |
+| ----------------------- | ------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type` (`TEST_REQUEST`) | `type` (`workorder`)                  | **Changed**                | The work order-specific type enum is replaced by the common work item `type`. Migrated and newly created work orders always have `type: "workorder"`.                                                                                           |
+| `earliestStartDate`     | `timeline.earliestStartDateTime`      | **Renamed + restructured** |                                                                                                                                                                                                                                                 |
+| `dueDate`               | `timeline.dueDateTime`                | **Renamed + restructured** |                                                                                                                                                                                                                                                 |
+| _(none)_                | `templateId`                          | **New**                    | Work orders can now be created from a work item template.                                                                                                                                                                                       |
+| _(none)_                | `timeline.estimatedDurationInSeconds` | **New**                    |                                                                                                                                                                                                                                                 |
+| _(none)_                | `resources`                           | **Not supported**          | Work orders don't support resource reservation. Systems, assets, DUTs, fixtures, and their filters don't apply to the `workorder` type.                                                                                                         |
+| _(none)_                | `legacyWorkOrderId`                   | **New**                    | Read-only. Set automatically during migration to the original work order ID. Not present on work orders created after migration. See [Identify migrated work orders in the Work Item API](#identify-migrated-work-orders-in-the-work-item-api). |
+| _(none)_                | `executionActions`                    | **New**                    |                                                                                                                                                                                                                                                 |
+| _(none)_                | `fileIdsFromTemplate`                 | **New**                    | Only applicable when `templateId` is used.                                                                                                                                                                                                      |
+| _(none)_                | `dashboard`                           | **New**                    |                                                                                                                                                                                                                                                 |
+| _(none)_                | `workflowId`                          | **New**                    | Work orders can now use a workflow to customize their lifecycle.                                                                                                                                                                                |
 
 ### Example: Work Order vs. Work Item
 

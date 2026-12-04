@@ -2,8 +2,8 @@
 
 SystemLink Enterprise uses a distributed search engine called
 [Elasticsearch](https://www.elastic.co/elasticsearch) to enable fast and
-scalable search capabilities.
-This is supported from the 2025-07 release and is an early access feature.
+scalable search capabilities. This is supported from the 2025-07 release and is
+an early access feature.
 
 ## Installing Elasticsearch
 
@@ -44,5 +44,6 @@ This command also applies configuration changes to your release.
 
 For more information on using advanced search, refer to
 [Configuring an Elasticsearch instance](https://www.ni.com/docs/en-US/bundle/systemlink-enterprise/page/configuring-an-elasticsearch-instance.html)
-and [Configuring Advanced Search](https://www.ni.com/docs/en-US/bundle/systemlink-enterprise/page/configuring-advanced-search.html)
+and
+[Configuring Advanced Search](https://www.ni.com/docs/en-US/bundle/systemlink-enterprise/page/configuring-advanced-search.html)
 in the SystemLink Enterprise User Manual.

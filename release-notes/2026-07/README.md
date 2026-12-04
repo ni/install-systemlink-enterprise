@@ -58,9 +58,9 @@ required configuration changes.
     `workitem:workitem` with a `type == "workorder"` display rule condition.
 - `userservices:0.45.31`
   - SystemLink disables calls to POST `/niauth/v1/policies` that create a policy
-    from a template with the `"workspace"` field set to `"*"`. A bug in the input
-    validation code permitted administrators to assign roles that applied in any
-    workspace. This unintended behavior extended to existing and future
+    from a template with the `"workspace"` field set to `"*"`. A bug in the
+    input validation code permitted administrators to assign roles that applied
+    in any workspace. This unintended behavior extended to existing and future
     workspaces. Attempts to create a policy with this method return an HTTP 400
     error message. You must manually delete any existing policies with this
     behavior.
@@ -81,8 +81,8 @@ required configuration changes.
 
     - Setting the feature flag to `false` during a Helm upgrade has the
       following effects across the entire deployment:
-      - Removes the deprecated _Work Order_ Swagger entries from the Swagger
-        UI API list.
+      - Removes the deprecated _Work Order_ Swagger entries from the Swagger UI
+        API list.
       - No longer provisions the Grafana data sources for Work Orders and Test
         Plans. Any custom Grafana dashboards that depend on these data sources
         will no longer function.

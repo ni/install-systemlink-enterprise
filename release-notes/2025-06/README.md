@@ -13,7 +13,8 @@ required configuration changes.
 - Use Jupyter Notebook to automate operations on test plans.
 - View fixture details from the Scheduling Assistant page.
 - When installing software or applying a system state, you can enable the
-  Automatically Restart option. SystemLink now remembers this selection the next time the action is taken.
+  Automatically Restart option. SystemLink now remembers this selection the next
+  time the action is taken.
 - `helium-userservices:0.30.9_14182770`
   - Whitelisted operations now implement rate limiting in the User Service and
     Auth Service. This rate limit is not directly user configurable. To accept
