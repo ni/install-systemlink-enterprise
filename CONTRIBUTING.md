@@ -20,10 +20,9 @@ for more details.
 
 ### Linting Markdown Files
 
-All markdown must pass linting rules before a PR may be merged. The
-[markdownlint plugin for VSCode](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)
-is recommended. The `.markdownlint.yaml` file contains overrides to linting
-rules for the handbook.
+All markdown must pass linting rules before a PR may be merged. Run `npm ci`
+once, then run `npm run lint` to check formatting with Prettier and spelling
+with cspell. Run `npm run lint:fix` to fix formatting issues automatically.
 
 ## Contributing to the Online Documentation
 

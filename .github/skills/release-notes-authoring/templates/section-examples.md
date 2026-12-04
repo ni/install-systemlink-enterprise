@@ -3,6 +3,7 @@
 ## New Features - Good Examples
 
 ### Feature with Documentation Link
+
 ```markdown
 - Added support for high resolution zoom in the Data Frames Data Source. For
   more information, refer to
@@ -10,6 +11,7 @@
 ```
 
 ### Service-Specific Changes
+
 ```markdown
 - `systemsmanagementservice:0.36.221`
   - Added API-enforced 500-character limit for the `alias` property to improve
@@ -24,6 +26,7 @@
 ```
 
 ### UI Application Features
+
 ```markdown
 - Added support for location search through the **Systems** application and the
   **Assets** application.
@@ -32,6 +35,7 @@
 ## Breaking Changes - Good Examples
 
 ### With Configuration Guidance
+
 ```markdown
 - `SystemsManagementService:0.36.221`
   - Added new chart for SystemsManagementService. This chart requires a
@@ -43,6 +47,7 @@
 ```
 
 ### With Template Reference (when available)
+
 ```markdown
 - `systemlink 0.25.63` Top Level Helm Chart
   - The Work Order and Lab Management services are installed by default. You may
@@ -54,37 +59,45 @@
 ## Formatting Standards Reference
 
 ### Service Names and Versions
+
 - **Correct**: `helium-serviceregistry:0.41.37`
 - **Incorrect**: `helium-serviceregistry:0.41.x`
 
 ### API Endpoints
+
 - **Correct**: The `/niserviceregistry/v1` API now requires...
 - **Incorrect**: The /niserviceregistry/v1 API now requires...
 
 ### Configuration Keys
+
 - **Correct**: `systems.secrets.elasticsearch.password`
 - **Incorrect**: systems.secrets.elasticsearch.password
 
 ### Service Names in Text
+
 - **Correct**: SystemsManagementService, Elasticsearch, MongoDB
 - **Incorrect**: `SystemsManagementService`, `Elasticsearch`
 
 ### UI Elements
+
 - **Correct**: **Apply on all resources** option
 - **Incorrect**: `Apply on all resources` option
 
 ### Service References
+
 - **Correct**: userservices (single word)
 - **Incorrect**: user services (two words)
 
 ## Content Organization Tips
 
 ### Order by Impact
+
 1. Major new features first
 2. Service-specific changes grouped together
 3. Minor improvements last
 
 ### Group Related Changes
+
 ```markdown
 - `helium-serviceregistry:0.41.37`
   - [First change for this service]
@@ -93,7 +106,9 @@
 ```
 
 ### Include User Impact
+
 Always explain:
+
 - **What** changed
 - **Why** it changed (performance, security, usability)
 - **When** users need to take action

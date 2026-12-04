@@ -2,21 +2,23 @@ name: Lint Documentation
 
 on:
   push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  markdownLint:
-    name: "Lint Markdown Files"
+  lint:
+    name: "Lint"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: articulate/actions-markdownlint@v1
-  yamlLint:
-    name: "Lint Yaml Files"
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: ibiqlik/action-yamllint@v3
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
