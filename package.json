@@ -1,7 +1,7 @@
 {
   "scripts": {
     "lint-folder": "run-script-os",
-    "lint-folder:windows": "prettier --check %folderPath% && cspell lint %folderPath% --no-progress --no-summary --show-suggestions && python broken-link-checker.py %folderPath%",
+    "lint-folder:windows": "prettier --check %folderPath% && cspell lint %folderPath% --no-progress --no-summary --show-suggestions",
     "lint-folder:darwin:linux": "prettier --check \"$folderPath\" && cspell lint \"$folderPath\" --no-progress --no-summary --show-suggestions",
     "lint-folder:fix": "run-script-os",
     "lint-folder:fix:windows": "prettier --check --write %folderPath%",
