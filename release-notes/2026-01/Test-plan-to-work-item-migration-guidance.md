@@ -23,76 +23,75 @@ must be updated to use the new Work Item and Work Item Template APIs.
    [field mapping tables](#field-mapping-reference) for details and update
    request/response handling as needed.
 
-> **Note:** All existing test plan and test plan template data has already
-> been migrated to the work item and work item template collections in the
-> database. No data migration action is required from customers. Only the
-> client-side API request and response schemas need to be updated to match
-> the new Work Item and Work Item Template APIs.
+> **Note:** All existing test plan and test plan template data has already been
+> migrated to the work item and work item template collections in the database.
+> No data migration action is required from customers. Only the client-side API
+> request and response schemas need to be updated to match the new Work Item and
+> Work Item Template APIs.
 
 ### Field mapping reference
 
-The tables below list fields that have changed between the Test Plan/Test
-Plan Template and Work Item/Work Item Template schemas. The same field
-mappings also apply when using the `filter` and `projection` properties in
-`query-workitems` and `query-workitem-templates` requests. Any
-field not listed keeps the same name and shape.
+The tables below list fields that have changed between the Test Plan/Test Plan
+Template and Work Item/Work Item Template schemas. The same field mappings also
+apply when using the `filter` and `projection` properties in `query-workitems`
+and `query-workitem-templates` requests. Any field not listed keeps the same
+name and shape.
 
 #### Work item fields (formerly test plan fields)
 
-| Test plan field | Work item field | Change | Notes |
-| --- | --- | --- | --- |
-| *(none)* | `type` | **New** | Required. Set to `testplan` to create/query work items to behave like test plans. |
-| `workOrderId` | `parentId` | **Renamed** | The parent work item must be of type `workorder`. |
-| `workOrderName` *(`GetTestPlanResponse` only)* | *(none)* | **Removed** | Look up the parent work item by `parentId` to get its name. |
-| *(none)* | `requestedBy` | **New** | ID of the user who requested the work item. |
-| `estimatedDurationInSeconds` (create/update) | `timeline.estimatedDurationInSeconds` | **Restructured** | Estimated duration set at creation/update time. |
-| *(none)* | `timeline.earliestStartDateTime` | **New** | Earliest date/time the work item can start. |
-| *(none)* | `timeline.dueDateTime` | **New** | Date/time by which the work item is due to close. |
-| *(none)* | `resources.assets` | **New** | Asset reservations (`selections` and `filter`) were not available on test plans. |
-| `dutId` | `resources.duts.selections[].id` | **Restructured** | See [Resources restructuring](#resources-restructuring). |
-| `dutSerialNumber` | *(none)* | **Removed** | No longer accepted or returned. Identify the DUT using `resources.duts.selections[].id`. |
-| `dutFilter` | `resources.duts.filter` | **Restructured** | |
-| `fixtureIds` | `resources.fixtures.selections[].id` | **Restructured** | Now an array of selection objects instead of an array of strings. |
-| `systemId` | `resources.systems.selections[].id` | **Restructured** | Only one system selection is supported. |
-| `systemFilter` | `resources.systems.filter` | **Restructured** | |
-| *(none)* | `resources.*.selections[].targetLocationId`, `.targetSystemId`, `.targetParentId` | **New** | Optional move metadata on a resource selection. See [Resources restructuring](#resources-restructuring) for which fields apply to each resource type. |
-| `plannedStartDateTime` | `schedule.plannedStartDateTime` | **Restructured** | Set/returned via `schedule-workitems`, same as `schedule-testplans`. |
-| `estimatedEndDateTime` | `schedule.plannedEndDateTime` | **Renamed + restructured** | Set/returned via `schedule-workitems`. |
-| `estimatedDurationInSeconds` (schedule) | `schedule.plannedDurationInSeconds` | **Renamed + restructured** | Planned duration set at scheduling time. |
-| `workflow` *(deprecated)* | *(none)* | **Removed** | Already deprecated on test plans. Use `workflowSnapshot` instead. |
+| Test plan field                                | Work item field                                                                   | Change                     | Notes                                                                                                                                                 |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _(none)_                                       | `type`                                                                            | **New**                    | Required. Set to `testplan` to create/query work items to behave like test plans.                                                                     |
+| `workOrderId`                                  | `parentId`                                                                        | **Renamed**                | The parent work item must be of type `workorder`.                                                                                                     |
+| `workOrderName` _(`GetTestPlanResponse` only)_ | _(none)_                                                                          | **Removed**                | Look up the parent work item by `parentId` to get its name.                                                                                           |
+| _(none)_                                       | `requestedBy`                                                                     | **New**                    | ID of the user who requested the work item.                                                                                                           |
+| `estimatedDurationInSeconds` (create/update)   | `timeline.estimatedDurationInSeconds`                                             | **Restructured**           | Estimated duration set at creation/update time.                                                                                                       |
+| _(none)_                                       | `timeline.earliestStartDateTime`                                                  | **New**                    | Earliest date/time the work item can start.                                                                                                           |
+| _(none)_                                       | `timeline.dueDateTime`                                                            | **New**                    | Date/time by which the work item is due to close.                                                                                                     |
+| _(none)_                                       | `resources.assets`                                                                | **New**                    | Asset reservations (`selections` and `filter`) were not available on test plans.                                                                      |
+| `dutId`                                        | `resources.duts.selections[].id`                                                  | **Restructured**           | See [Resources restructuring](#resources-restructuring).                                                                                              |
+| `dutSerialNumber`                              | _(none)_                                                                          | **Removed**                | No longer accepted or returned. Identify the DUT using `resources.duts.selections[].id`.                                                              |
+| `dutFilter`                                    | `resources.duts.filter`                                                           | **Restructured**           |                                                                                                                                                       |
+| `fixtureIds`                                   | `resources.fixtures.selections[].id`                                              | **Restructured**           | Now an array of selection objects instead of an array of strings.                                                                                     |
+| `systemId`                                     | `resources.systems.selections[].id`                                               | **Restructured**           | Only one system selection is supported.                                                                                                               |
+| `systemFilter`                                 | `resources.systems.filter`                                                        | **Restructured**           |                                                                                                                                                       |
+| _(none)_                                       | `resources.*.selections[].targetLocationId`, `.targetSystemId`, `.targetParentId` | **New**                    | Optional move metadata on a resource selection. See [Resources restructuring](#resources-restructuring) for which fields apply to each resource type. |
+| `plannedStartDateTime`                         | `schedule.plannedStartDateTime`                                                   | **Restructured**           | Set/returned via `schedule-workitems`, same as `schedule-testplans`.                                                                                  |
+| `estimatedEndDateTime`                         | `schedule.plannedEndDateTime`                                                     | **Renamed + restructured** | Set/returned via `schedule-workitems`.                                                                                                                |
+| `estimatedDurationInSeconds` (schedule)        | `schedule.plannedDurationInSeconds`                                               | **Renamed + restructured** | Planned duration set at scheduling time.                                                                                                              |
+| `workflow` _(deprecated)_                      | _(none)_                                                                          | **Removed**                | Already deprecated on test plans. Use `workflowSnapshot` instead.                                                                                     |
 
 ##### Resources restructuring
 
 The flat `systemId`, `dutId`, `fixtureIds`, `systemFilter`, and `dutFilter`
-fields on test plans are now grouped under a single `resources` object on
-work items, with one entry per resource type (`systems`, `assets`, `duts`,
+fields on test plans are now grouped under a single `resources` object on work
+items, with one entry per resource type (`systems`, `assets`, `duts`,
 `fixtures`). Each entry has a `selections` array (instead of a single ID or
 array of ID strings) and its own `filter` string.
 
-Each selection in `resources.duts`, `resources.assets`, and
-`resources.fixtures` also accepts optional `targetLocationId`,
-`targetSystemId`, and `targetParentId` fields, which are not applicable for
-test plans. These parameters let you specify where the reserved resource has to
-be moved as part of the transport order work item. `resources.systems`
-selections only accept `targetLocationId`, since a system can't be moved to
-another system or connected to a parent asset.
+Each selection in `resources.duts`, `resources.assets`, and `resources.fixtures`
+also accepts optional `targetLocationId`, `targetSystemId`, and `targetParentId`
+fields, which are not applicable for test plans. These parameters let you
+specify where the reserved resource has to be moved as part of the transport
+order work item. `resources.systems` selections only accept `targetLocationId`,
+since a system can't be moved to another system or connected to a parent asset.
 
-> **Note:** This restructuring applies to work items only. Work item
-> templates keep their filter fields restructured the same way (see
+> **Note:** This restructuring applies to work items only. Work item templates
+> keep their filter fields restructured the same way (see
 > [Work item template fields](#work-item-template-fields-formerly-test-plan-template-fields)
-> below), but have no `selections`, since templates don't reference
-> specific resource IDs.
+> below), but have no `selections`, since templates don't reference specific
+> resource IDs.
 
 #### Work item template fields (formerly test plan template fields)
 
-| Test plan template field | Work item template field | Change | Notes |
-| --- | --- | --- | --- |
-| *(none)* | `type` | **New** | Required. Set to `testplan` for templates that create work items of type `testplan`. |
-| `estimatedDurationInSeconds` | `timeline.estimatedDurationInSeconds` | **Restructured** | |
-| `systemFilter` | `resources.systems.filter` | **Restructured** | |
-| `dutFilter` | `resources.duts.filter` | **Restructured** | |
-| *(none)* | `resources.assets.filter` | **New** | |
-| *(none)* | `resources.fixtures.filter` | **New** | |
+| Test plan template field     | Work item template field              | Change           | Notes                                                                                |
+| ---------------------------- | ------------------------------------- | ---------------- | ------------------------------------------------------------------------------------ |
+| _(none)_                     | `type`                                | **New**          | Required. Set to `testplan` for templates that create work items of type `testplan`. |
+| `estimatedDurationInSeconds` | `timeline.estimatedDurationInSeconds` | **Restructured** |                                                                                      |
+| `systemFilter`               | `resources.systems.filter`            | **Restructured** |                                                                                      |
+| `dutFilter`                  | `resources.duts.filter`               | **Restructured** |                                                                                      |
+| _(none)_                     | `resources.assets.filter`             | **New**          |                                                                                      |
+| _(none)_                     | `resources.fixtures.filter`           | **New**          |                                                                                      |
 
 #### Example: Test Plan vs. Work Item
 

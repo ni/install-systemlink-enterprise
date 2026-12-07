@@ -55,7 +55,8 @@ In `OnPrem/storage-values.yaml`:
 4. Leave `s3Region` with its default value.
 5. Edit the value for
    `dataframeservice.sldremio.distStorage.aws.extraProperties`:
-   - Set the `fs.s3a.endpoint` property to `<release>-minio.<namespace>.svc.cluster.local:9000`
+   - Set the `fs.s3a.endpoint` property to
+     `<release>-minio.<namespace>.svc.cluster.local:9000`
    - Set the `fs.s3a.connection.ssl.enabled` property to `false`, unless you
      enabled TLS in your MinIO configuration, in which case use `true`.
 
