@@ -1548,14 +1548,9 @@ aiassistantservice:
     ## Secrets with the CA certificates that the AI Assistant service trusts for its HTTPS connections to Nigel.
     ## Each entry sets the 'secretName' and 'key' of a Secret in the release namespace. Other SystemLink services
     ## do not trust these certificates. Certificates in global.trustedCertificatesSecrets are also trusted.
-    # <ATTENTION> - Required only if the certificate of your self-hosted Nigel instance is issued by a private
-    #               Certificate Authority. Leave empty if it is issued by a publicly trusted one.
-    #               A copy of the certificate chain must be deployed as a secret to the cluster prior to deploying
-    #               this application. For certificate authorities, only the public certificate needs to be deployed
-    #               to the cluster.
-    #
-    #               EXAMPLE:  kubectl -n systemlink-namespace create secret generic private-nigel-ca --from-file=ca.crt=path/to/my-ca.crt
-    #
+    # <ATTENTION> - Required when the self-hosted Nigel instance uses a custom certificate.
+    #               A copy of the certificate chain must be deployed as a secret to the cluster prior
+    #               to deploying this application.
     ##
     trustedCertificatesSecrets: []
     # trustedCertificatesSecrets:
@@ -1566,7 +1561,7 @@ aiassistantservice:
   ## requests to it.
   ##
   oidc:
-    ## Host name of the Nigel AI service. NI does not recommend changing this value for NI-hosted Nigel.
+    ## Host name of the Nigel AI service.
     ## For self-hosted Nigel, include the full path, omit the scheme (for example "nigel.example.com/nigel").
     ## This value is not used when aiassistantservice.featureFlags.chatEnabled is false.
     ## If you change this value, you must also add its origin ("https://<host>") to
