@@ -142,10 +142,14 @@ workitem:0.12.36
 ### 3rd Party Containers
 
 ```text
+alpine/curl:8.23.0
 alpine:3.25.0
+apache/flink-kubernetes-operator:1.16.1
 bitnami-secure/containers/debian-12/argo-workflow-cli:4.1.7-debian-12-r0
 bitnami-secure/containers/debian-12/argo-workflow-controller:4.1.7-debian-12-r0
 bitnami-secure/containers/debian-12/argo-workflow-exec:4.1.7-debian-12-r3
+bitnami-secure/containers/debian-12/elasticsearch:9.5.7-debian-12-r2
+bitnami-secure/containers/debian-12/kibana:9.5.7-debian-12-r2
 bitnami-secure/containers/debian-12/kubectl:1.37.3
 bitnami-secure/containers/debian-12/redis-cluster:8.10.4-debian-12-r0
 bitnami-secure/containers/photon-5/zookeeper:3.9.7@sha256:28479bdc02540b06947fd6d7cf6f909c6853ae839a9038ea3c3526240304d2c0
