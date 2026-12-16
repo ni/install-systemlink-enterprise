@@ -1535,14 +1535,38 @@ aiassistantservice:
     ## This gives users access to SystemLink through MCP clients such as VS Code, Claude, and ChatGPT.
     ##
     mcpServerEnabled: true
+    ## Use a self-hosted Nigel service for chat instead of the NI-hosted one. Keep false for NI-hosted Nigel.
+    ## When true, the AI Assistant service trusts the CA certificates in
+    ## aiassistantservice.privateNigel.trustedCertificatesSecrets.
+    # <ATTENTION> - For self-hosted Nigel, also set aiassistantservice.oidc.host, aiassistantservice.oidc.pathPrefix,
+    #               and webserver.trustedHostsForLocationHeader.
+    ##
+    privateNigelEnabled: false
+
+  ## Self-hosted Nigel settings. Used only when aiassistantservice.featureFlags.privateNigelEnabled is true.
+  ##
+  privateNigel:
+    ## Secrets with the CA certificates that the AI Assistant service trusts for its HTTPS connections to Nigel.
+    ## Each entry sets the 'secretName' and 'key' of a Secret in the release namespace. Other SystemLink services
+    ## do not trust these certificates. Certificates in global.trustedCertificatesSecrets are also trusted.
+    # <ATTENTION> - Required when the self-hosted Nigel instance uses a custom certificate.
+    #               A copy of the certificate chain must be deployed as a secret to the cluster prior
+    #               to deploying this application.
+    ##
+    trustedCertificatesSecrets: []
+    # trustedCertificatesSecrets:
+    #   - secretName: private-nigel-ca
+    #     key: ca.crt
 
   ## Connection to the Nigel AI service. The AI Assistant service authenticates users with this host and sends chat
   ## requests to it.
   ##
   oidc:
-    ## Host name of the Nigel AI service. NI does not recommend changing this value.
+    ## Host name of the Nigel AI service.
+    ## For self-hosted Nigel, include the full path, omit the scheme (for example "nigel.example.com/nigel").
     ## This value is not used when aiassistantservice.featureFlags.chatEnabled is false.
-    ## If you change this value, you must also add "https://<host>" to webserver.trustedHostsForLocationHeader.
+    ## If you change this value, you must also add its origin ("https://<host>") to
+    ## webserver.trustedHostsForLocationHeader.
     ##
     host: "tnm.emerson.com"
 
