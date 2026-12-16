@@ -48,7 +48,8 @@ global:
       ##
       annotations: {}
   ## Disable secret deployment if you want to manually manage secrets on the cluster.
-  ## WARNING: Changing this value from true to false during an upgrade will delete existing secrets.
+  ## WARNING: Changing this value from true to false during an upgrade will delete existing secrets, with
+  ## the exception of the image pull secret.
   # <ATTENTION> - Set to false if you do not want to manage secrets as part of the Helm installation.
   ##
   deploySecrets: true
