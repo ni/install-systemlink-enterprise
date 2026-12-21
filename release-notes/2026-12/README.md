@@ -9,9 +9,10 @@ required configuration changes.
 
 ## New Features and Behavior changes
 
-- Behavior change or new feature description
+Explore the December 2026 SystemLink release.
 
-- Behavior change or new feature description
+- Review connection information, including the SystemLink web server URL, API URL, MCP server URL, and MCP server access status. View this information under Account settings through the Connections tab.
+- Support for skills in the SystemLink MCP server. Skills allow AI assistants to perform more complex tasks, such as finding a common available time slot for multiple systems. For more information, refer to [Connecting AI Assistants to the SystemLink MCP Server](https://www.ni.com/docs/en-US/bundle/systemlink/page/connect-mcp-server.html).
 
 ## Helm Chart Breaking Changes
 
