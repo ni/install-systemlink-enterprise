@@ -16,7 +16,7 @@ Explore the December 2026 SystemLink release.
 
 ## Helm Chart Breaking Changes
 
-- No breaking changes were introduced in this release
+No breaking changes were introduced in this release.
 
 ## Upgrade Considerations
 
